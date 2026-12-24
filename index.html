@@ -3,33 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nightlight — legal</title>
+<title>Nightlight — read long articles one paragraph at a time</title>
+<meta name="description" content="Nightlight is a Chrome extension that dims everything except the paragraph you are reading. One-time purchase, no subscription.">
+<link rel="icon" href="./assets/icon-128.png">
 <style>
-  html, body { margin: 0; background: #17171A; color: #E7E7EA;
-    font: 16px/1.75 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 620px; margin: 0 auto; padding: 96px 24px; }
-  h1 { font-size: 34px; letter-spacing: -0.6px; margin: 0 0 8px; }
-  .sub { color: #A6A6AF; margin: 0 0 44px; }
-  a { color: #F5C451; text-decoration: none; border-bottom: 1px solid rgba(245,196,81,0.35); }
-  a:hover { border-bottom-color: #F5C451; }
-  .item { padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.08); }
-  .item b { display: block; font-weight: 600; margin-bottom: 2px; }
-  .item span { color: #8F8F98; font-size: 14px; }
-  footer { margin-top: 56px; color: #6F6F78; font-size: 13px; }
+  :root {
+    --bg: #17171A;
+    --panel: #1F1F23;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #E7E7EA;
+    --muted: #9A9AA3;
+    --accent: #F5C451;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 72px 24px 96px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(245, 196, 81, 0.35); }
+  a:hover { border-bottom-color: var(--accent); }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 44px; }
+  header img { width: 40px; height: 40px; border-radius: 9px; }
+  header b { font-size: 17px; letter-spacing: -0.2px; }
+  header span { color: var(--muted); font-size: 13px; border: 1px solid var(--line);
+    border-radius: 999px; padding: 2px 9px; margin-left: auto; }
+  h1 { font-size: 40px; line-height: 1.2; letter-spacing: -1px; margin: 0 0 16px; }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 36px; }
+  .shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .cap { color: #6F6F78; font-size: 13px; margin: 10px 0 48px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.4px;
+    color: var(--muted); font-weight: 600; margin: 0 0 18px; }
+  ul { padding-left: 20px; margin: 0 0 48px; }
+  li { margin: 8px 0; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 48px; }
+  .plan { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .plan.pro { border-color: rgba(245, 196, 81, 0.4); }
+  .plan b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .price { font-size: 26px; letter-spacing: -0.5px; margin: 10px 0 2px; }
+  .price small { font-size: 13px; color: var(--muted); letter-spacing: 0; }
+  .plan p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px; margin-bottom: 20px; }
+  .note b { display: block; margin-bottom: 6px; font-size: 15px; }
+  .note p { margin: 0; color: var(--muted); font-size: 14px; }
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line);
+    color: #6F6F78; font-size: 13px; display: flex; flex-wrap: wrap; gap: 16px; }
+  footer a { color: var(--muted); border-bottom-color: transparent; }
+  footer a:hover { color: var(--accent); }
+  @media (max-width: 560px) {
+    h1 { font-size: 30px; }
+    .plans { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Nightlight</h1>
-  <p class="sub">Read one paragraph at a time. Legal pages for the browser extension.</p>
+  <header>
+    <img src="./assets/icon-128.png" alt="Nightlight icon">
+    <b>Nightlight</b>
+    <span>Chrome extension</span>
+  </header>
 
-  <div class="item">
-    <b><a href="./privacy.html">Privacy policy</a></b>
-    <span>What Nightlight stores, what it never touches. · 隐私政策</span>
+  <h1>Read one paragraph at a time.</h1>
+  <p class="lead">Nightlight dims everything on the page except the paragraph you are on. No sidebar, no “you might also like”, no 40 tabs of attention. Just the next line.</p>
+
+  <img class="shot" src="./assets/shot-1.png" alt="Nightlight dimming a long article, with one paragraph highlighted">
+  <p class="cap">One paragraph lit. Everything else faded back to 30%.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>One paragraph lit</strong> — the rest of the page fades, so there is nothing to skim ahead to.</li>
+    <li><strong>Space to advance</strong> — or hold it down and the article moves at a steady pace.</li>
+    <li><strong>Remembers your place</strong> — reopen the page and pick up at the paragraph you stopped on.</li>
+    <li><strong>Read aloud</strong>, declutter the page, and mark a paragraph to jump back to later.</li>
+    <li><strong>Adaptive pacing</strong> (Pro) — if you stall on a long paragraph, Nightlight splits the next one into sentences.</li>
+  </ul>
+
+  <h2>Pricing</h2>
+  <div class="plans">
+    <div class="plan">
+      <b>Free</b>
+      <div class="price">$0</div>
+      <p>5 articles a day, every reading feature above except adaptive pacing and stats.</p>
+    </div>
+    <div class="plan pro">
+      <b>Nightlight Pro</b>
+      <div class="price">$9.90 <small>one-time</small></div>
+      <p>Unlimited articles, adaptive pacing, and reading stats. No subscription, no account.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>How Pro is delivered</b>
+    <p>Payment is handled by Creem. A licence key arrives by email straight after checkout; paste it into the extension once and that device is activated. One licence covers up to 3 devices.</p>
+  </div>
+
+  <div class="note">
+    <b>Refunds</b>
+    <p>If Nightlight is not what you expected, email us within 14 days of purchase and we refund it — no questions, no form.</p>
+  </div>
+
+  <div class="note">
+    <b>Availability</b>
+    <p>Nightlight is being prepared for the Chrome Web Store. This page is the official site for the extension; the store listing will be linked here at launch.</p>
   </div>
 
   <footer>
-    Questions? <a href="mailto:axuangogo1@qq.com">axuangogo1@qq.com</a>
+    <a href="./privacy.html">Privacy policy</a>
+    <a href="mailto:axuangogo1@qq.com">axuangogo1@qq.com</a>
+    <span>Nightlight is an independent product. It is not affiliated with Google.</span>
   </footer>
 </main>
 </body>
